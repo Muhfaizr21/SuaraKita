@@ -1,16 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id" class="scroll-smooth">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link rel="stylesheet" href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600|instrument-serif:400,400i">
+        <link
+            rel="stylesheet"
+            href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800|eb-garamond:400,400i,600,600i|fragment-mono:400|ibm-plex-mono:400,500,600"
+        >
 
         {{ vite_react_refresh() }}
         {{ vite("resources/js/app.tsx", "resources/js/pages/" ~ page.component ~ ".tsx") }}
         {{ inertia_head }}
     </head>
-    <body class="antialiased">
+    <body class="bg-white text-black antialiased selection:bg-[#08A85B]/20 selection:text-black">
         {{ inertia }}
     </body>
 </html>

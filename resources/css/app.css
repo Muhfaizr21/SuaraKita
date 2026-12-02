@@ -7,8 +7,55 @@
 @source not '../../target';
 
 @theme {
-    --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'EB Garamond', ui-serif, Georgia, serif;
+    --font-mono: 'Fragment Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --color-flighty-emerald: #08a85b;
+    --color-flighty-navy: #010a1a;
+    --color-flighty-navy-deep: #021e30;
+    --color-flighty-purple-dark: #120036;
+    --color-flighty-purple-mid: #250160;
+    --color-flighty-forest: #0a0e0c;
+    --color-flighty-warm: #faf8f7;
+}
+
+@layer base {
+    html {
+        scroll-padding-top: 88px;
+    }
+
+    a[href],
+    button:not(:disabled),
+    [role='tab'],
+    [role='button'] {
+        cursor: pointer;
+    }
+
+    :is(a, button, [tabindex]):focus-visible {
+        outline: 2px solid #08a85b;
+        outline-offset: 2px;
+    }
+}
+
+@layer utilities {
+    .flighty-shadow-card {
+        box-shadow:
+            0 0 0 1px rgba(0, 0, 0, 0.04),
+            0 1px 1px 0.5px rgba(0, 0, 0, 0.02),
+            0 3px 3px 1.5px rgba(0, 0, 0, 0.02),
+            0 12px 24px -6px rgba(0, 0, 0, 0.06);
+    }
+
+    .flighty-shadow-float {
+        box-shadow:
+            0 0 0 1px rgba(0, 0, 0, 0.05),
+            0 4px 8px -2px rgba(0, 0, 0, 0.06),
+            0 24px 48px -12px rgba(0, 0, 0, 0.14);
+    }
+
+    .flighty-glass-nav {
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+    }
 }
