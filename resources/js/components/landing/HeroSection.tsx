@@ -270,7 +270,7 @@ export function HeroSection() {
                     <div
                         role="tablist"
                         aria-label="Tahapan pemilihan"
-                        className="relative z-30 -mt-7 inline-flex flex-wrap items-center justify-center gap-1 rounded-full bg-[#18181b]/92 p-1.5 text-white shadow-[0_20px_40px_rgba(0,0,0,0.28)] backdrop-blur-md"
+                        className="relative z-30 mt-8 inline-flex flex-wrap items-center justify-center gap-1 rounded-full bg-[#18181b]/92 p-1.5 text-white shadow-[0_20px_40px_rgba(0,0,0,0.28)] backdrop-blur-md"
                     >
                         {DOCK_TABS.map((tab) => {
                             const selected = tab.id === stage;
