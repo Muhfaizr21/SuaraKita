@@ -1,1 +1,9 @@
+pub mod admin;
+pub mod auth;
+pub mod candidates;
+pub mod dashboard;
+pub mod elections;
+pub mod settings;
+pub mod voter_booth;
+pub mod voters;
 pub mod welcome;

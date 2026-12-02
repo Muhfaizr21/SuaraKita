@@ -1,4 +1,4 @@
-use laravel::auth::{Authenticatable, RememberToken};
+use laravel::auth::{Authenticatable, RememberToken, policy};
 use laravel::hash::PasswordHash;
 use laravel::model::{Faker, IntoCreate, create, factory, model};
 use laravel::time::Timestamp;
@@ -14,8 +14,19 @@ pub struct User {
     pub password: PasswordHash,
     #[serde(skip)]
     pub remember_token: Option<RememberToken>,
+    #[default]
+    pub is_super_admin: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
+}
+
+pub struct AdminPolicy;
+
+#[policy]
+impl AdminPolicy {
+    pub fn manage_platform(user: &User) -> bool {
+        user.is_super_admin
+    }
 }
 
 #[factory(User)]
@@ -28,10 +39,15 @@ impl UserFactory {
             email: fake.unique().email(),
             email_verified_at: laravel::now(),
             password: "password",
+            is_super_admin: false,
         })
     }
 
     pub fn unverified(self) -> Self {
         self.state(|user, _| user.email_verified_at(None::<Timestamp>))
+    }
+
+    pub fn super_admin(self) -> Self {
+        self.state(|user, _| user.is_super_admin(true))
     }
 }

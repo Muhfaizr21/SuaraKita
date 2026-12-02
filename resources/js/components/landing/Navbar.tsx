@@ -1,3 +1,4 @@
+import { Link } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 
 const NAV_ITEMS = [
@@ -64,12 +65,12 @@ export function Navbar() {
                 </div>
 
                 {/* Right Black Pill CTA */}
-                <a
-                    href="#mulai"
+                <Link
+                    href="/login"
                     className="inline-flex min-h-[40px] items-center rounded-full bg-black px-4 text-[13px] font-semibold tracking-[-0.01em] text-white transition hover:bg-[#262626]"
                 >
                     Buat Pemilihan
-                </a>
+                </Link>
 
                 <button
                     type="button"

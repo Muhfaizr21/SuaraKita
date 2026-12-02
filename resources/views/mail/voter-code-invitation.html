@@ -1,0 +1,27 @@
+{% extends "laravel::mail.message" %}
+{% import "laravel::mail.components" as mail %}
+
+{% block content %}
+    <h1>Undangan Pemungutan Suara</h1>
+    <p>
+        Anda terdaftar sebagai pemilih resmi pada acara
+        <strong>{{ election_title }}</strong> yang diselenggarakan oleh
+        <strong>{{ organization_name }}</strong>.
+    </p>
+    <p>
+        Gunakan kode unik sekali pakai di bawah ini untuk memberikan suara Anda secara
+        rahasia di bilik suara digital. Jangan bagikan kode ini kepada siapa pun.
+    </p>
+
+    {% call mail.panel() %}
+        <strong>Kode Voting Unik Anda</strong><br>
+        <code style="font-size: 18px; letter-spacing: 0.12em;">{{ voter_code }}</code>
+    {% endcall %}
+
+    {{ mail.button("Buka Bilik Suara", booth_url) }}
+
+    <p>
+        Satu alamat email hanya berhak atas satu suara sah. Setelah suara masuk, kode ini
+        otomatis dinonaktifkan oleh sistem.
+    </p>
+{% endblock %}

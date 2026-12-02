@@ -1,4 +1,5 @@
 mod handle_inertia_requests;
+pub mod roles;
 
 use laravel::http::{Next, middleware};
 use laravel::prelude::*;
